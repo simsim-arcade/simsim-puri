@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="정상적인 게임은 조금 부족한, 엉뚱한 B급 게임 모음 사이트 심심풀이닷컴" />
+    <title>심심풀이닷컴 - 이상한 게임 한 판!</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="top-strip">★ 심심할 때 몰래 들어오는 게임 놀이터 ★ 즐겨찾기 추가 + 시작페이지 설정</div>
+    <header class="site-header">
+      <a class="logo" href="#" aria-label="심심풀이닷컴 홈">
+        <span class="logo-bubble">심심</span><strong>풀이</strong><em>.com</em>
+        <small>시간은 잘 가고 실력은 안 늘어요</small>
+      </a>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <button class="nav-item active" data-category="전체">전체게임</button>
+        <button class="nav-item" data-category="황당">황당게임</button>
+        <button class="nav-item" data-category="뇌정지">뇌정지</button>
+        <button class="nav-item" data-category="손가락">손가락운동</button>
+        <button class="nav-item" data-category="탈출">방탈출</button>
+        <button class="nav-item" data-category="공포">살짝공포</button>
+      </nav>
+    </header>
+
+    <div class="ticker" aria-label="공지사항">
+      <b>공지</b><span>심심풀이닷컴 임시 개장! 게임은 사장님이 열심히 만드는 중입니다.</span>
+      <span class="ticker-date">오늘도 영업중</span>
+    </div>
+
+    <main class="portal-layout">
+      <aside class="left-rail">
+        <section class="counter-box" aria-label="사이트 통계">
+          <div><span>전체 게임</span><strong>12</strong></div>
+          <div><span>오늘 방문</span><strong id="visitorCount">1,337</strong></div>
+        </section>
+
+        <section class="rail-box">
+          <h2>게임 순위 TOP 5</h2>
+          <ol class="ranking" id="ranking"></ol>
+        </section>
+
+        <button class="random-banner" id="randomGame">
+          <span class="random-icon">?</span>
+          <b>아무거나 한 판</b>
+          <small>뭘 할지 고민도 귀찮다면</small>
+        </button>
+
+        <section class="mini-ad ad-purple">
+          <span>두뇌 회전 0%</span>
+          <b>생각 없이<br />눌러도 됩니다</b>
+          <small>광고 아님</small>
+        </section>
+        <section class="mini-ad ad-blue">
+          <span>게임 제보 받습니다</span>
+          <b>이상할수록<br />환영!</b>
+          <small>준비 중</small>
+        </section>
+      </aside>
+
+      <section class="content">
+        <div class="search-panel">
+          <label for="searchInput">게임검색</label>
+          <input id="searchInput" type="search" placeholder="게임 이름을 대충 입력하세요" autocomplete="off" />
+          <button id="searchButton">검색</button>
+          <button class="lucky-button" id="luckyButton">★ 운빨검색</button>
+        </div>
+
+        <div class="quick-row" aria-label="빠른 메뉴">
+          <button data-quick="new">NEW 신작</button>
+          <button data-quick="popular">인기폭발</button>
+          <button data-quick="short">3분컷</button>
+          <button data-quick="zero">무지성</button>
+          <span>회원가입 없이 바로 놀기!</span>
+        </div>
+
+        <section class="featured">
+          <div class="section-heading">
+            <h1><span>NEW</span> 따끈따끈 신작게임</h1>
+            <p id="resultLabel">총 12개의 수상한 게임</p>
+          </div>
+          <div class="game-grid" id="gameGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <b>검색 결과가 증발했습니다</b>
+            <p>다른 단어로 찾아보거나 그냥 아무거나 눌러보세요.</p>
+          </div>
+        </section>
+
+        <section class="coming-zone">
+          <div class="pixel-face" aria-hidden="true"><i></i><i></i><span></span></div>
+          <div>
+            <h2>게임 제작소는 현재 가동 중!</h2>
+            <p>이 자리는 앞으로 직접 만든 기묘하고 쓸데없이 진지한 게임들로 채워집니다.</p>
+          </div>
+          <div class="progress"><span></span><small>게임 만드는 척 72%</small></div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <strong>심심풀이닷컴</strong> · 정상적인 게임은 조금 부족합니다 · © 2004–2026
+      <button id="topButton">맨 위로 ▲</button>
+    </footer>
+
+    <dialog id="gameDialog" aria-labelledby="dialogTitle">
+      <button class="dialog-close" aria-label="닫기">×</button>
+      <div class="dialog-art" id="dialogArt"></div>
+      <p class="dialog-badge">COMING SOON</p>
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogDescription"></p>
+      <button class="dialog-action">개발자 재촉하기</button>
+      <small class="nag-message" aria-live="polite"></small>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
