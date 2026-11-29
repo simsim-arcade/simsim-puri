@@ -69,3 +69,5 @@ npx vercel deploy --prod
 | `.github/workflows/register-game.yml` | `승인` 라벨 → 자동 등록 |
 
 로컬에서 보기: `python3 -m http.server 4173` → http://127.0.0.1:4173
+
+배포: `main` 에 push 하면 Vercel 이 자동으로 https://simsim-puri.vercel.app 에 배포해요. (`승인` 라벨로 봇이 커밋할 때도 마찬가지)
