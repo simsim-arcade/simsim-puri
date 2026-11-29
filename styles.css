@@ -245,3 +245,10 @@ body.playing { overflow: hidden; }
 .player-tools #playerClose { color: white; background: var(--deep-orange); }
 .game-player iframe { flex: 1; width: 100%; border: 0; background: #000; }
 @media (max-width: 560px) { .player-tools #playerFullscreen { display: none; } }
+
+/* 실제 동작하는 링크로 바뀐 칸 */
+a.mini-ad { display: block; text-decoration: none; }
+a.mini-ad:hover b { text-decoration: underline; }
+.zone-cta { justify-self: end; padding: 11px 18px; color: white; background: var(--deep-orange); border: 2px solid #8a2400; font-weight: bold; text-decoration: none; box-shadow: 3px 3px 0 #333; white-space: nowrap; }
+.zone-cta:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #333; }
+@media (max-width: 900px) { .zone-cta { grid-column: 1 / -1; justify-self: stretch; text-align: center; } }

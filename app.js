@@ -35,7 +35,7 @@ function filteredGames() {
   return games.filter(game => {
     const categoryMatch = activeCategory === "전체" || game.category === activeCategory;
     const searchMatch = !query || `${game.title} ${game.category} ${game.description}`.toLowerCase().includes(query);
-    const quickMatch = quickFilter === "popular" ? (game.plays || 0) >= 6000 : quickFilter === "short" ? game.short : quickFilter === "zero" ? game.zero : true;
+    const quickMatch = quickFilter === "short" ? game.short : quickFilter === "zero" ? game.zero : true;
     return categoryMatch && searchMatch && quickMatch;
   });
 }
@@ -162,8 +162,6 @@ document.querySelector(".dialog-action").addEventListener("click", () => {
 });
 document.querySelector("#topButton").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-const count = 1280 + Math.floor(Math.random() * 350);
-document.querySelector("#visitorCount").textContent = count.toLocaleString();
 
 async function loadGames() {
   try {
@@ -176,8 +174,10 @@ async function loadGames() {
     resultLabel.textContent = "게임 목록을 불러오지 못했어요";
   }
   document.querySelector("#gameCount").textContent = games.length;
-  ranking.innerHTML = [...games].sort((a, b) => (b.plays || 0) - (a.plays || 0)).slice(0, 5)
-    .map(game => `<li data-id="${escapeHtml(game.id)}"><span>${escapeHtml(game.title)}</span><small>▲</small></li>`).join("");
+  document.querySelector("#zoneCount").textContent = games.length;
+  // 새로 올라온 게임 (등록 날짜 순)
+  ranking.innerHTML = [...games].sort((a, b) => String(b.addedAt || "").localeCompare(String(a.addedAt || ""))).slice(0, 5)
+    .map(game => `<li data-id="${escapeHtml(game.id)}"><span>${escapeHtml(game.title)}</span><small>${escapeHtml(String(game.addedAt || "").slice(5).replace("-", "."))}</small></li>`).join("");
   render();
   syncFromHash();
 }

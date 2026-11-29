@@ -33,11 +33,10 @@
       <aside class="left-rail">
         <section class="counter-box" aria-label="사이트 통계">
           <div><span>전체 게임</span><strong id="gameCount">-</strong></div>
-          <div><span>오늘 방문</span><strong id="visitorCount">1,337</strong></div>
         </section>
 
         <section class="rail-box">
-          <h2>게임 순위 TOP 5</h2>
+          <h2>새로 올라온 게임</h2>
           <ol class="ranking" id="ranking"></ol>
         </section>
 
@@ -52,11 +51,11 @@
           <b>생각 없이<br />눌러도 됩니다</b>
           <small>광고 아님</small>
         </section>
-        <section class="mini-ad ad-blue">
+        <a class="mini-ad ad-blue" href="https://github.com/simsim-arcade/simsim-puri/issues/new?template=register-game.yml" target="_blank" rel="noopener">
           <span>게임 제보 받습니다</span>
           <b>이상할수록<br />환영!</b>
-          <small>준비 중</small>
-        </section>
+          <small>등록 요청하러 가기 →</small>
+        </a>
       </aside>
 
       <section class="content">
@@ -69,7 +68,6 @@
 
         <div class="quick-row" aria-label="빠른 메뉴">
           <button data-quick="new">NEW 신작</button>
-          <button data-quick="popular">인기폭발</button>
           <button data-quick="short">3분컷</button>
           <button data-quick="zero">무지성</button>
           <span>회원가입 없이 바로 놀기!</span>
@@ -91,9 +89,9 @@
           <div class="pixel-face" aria-hidden="true"><i></i><i></i><span></span></div>
           <div>
             <h2>게임 제작소는 현재 가동 중!</h2>
-            <p>이 자리는 앞으로 직접 만든 기묘하고 쓸데없이 진지한 게임들로 채워집니다.</p>
+            <p>지금까지 올라온 게임 <b id="zoneCount">-</b>개. 직접 만든 기묘하고 쓸데없이 진지한 게임을 기다리고 있어요.</p>
           </div>
-          <div class="progress"><span></span><small>게임 만드는 척 72%</small></div>
+          <a class="zone-cta" href="https://github.com/simsim-arcade/simsim-puri#게임-올리는-법" target="_blank" rel="noopener">내 게임 올리기 →</a>
         </section>
       </section>
     </main>
