@@ -1,6 +1,21 @@
 {
   "games": [
     {
+      "id": "simsim-arcade-bird-feeder",
+      "title": "모이 한 줌",
+      "description": "숲이 보이는 베란다 난간에 그릇을 놓고 모이와 물을 담아 두면, 새가 날아와 콕콕 쪼아 먹고 가요. 사각사각 ASMR 힐링.",
+      "author": "심심풀이",
+      "category": "황당",
+      "emoji": "🐦",
+      "thumbnail": "https://simsim-bird-feeder.vercel.app/thumbnail.jpg",
+      "playUrl": "https://simsim-bird-feeder.vercel.app/",
+      "repo": "https://github.com/simsim-arcade/bird-feeder",
+      "controls": "그릇 골라 난간에 놓기 · 모이·물 골라 꾹 눌러 붓기 · 끌어서 둘러보기 · 관찰하기",
+      "short": false,
+      "zero": true,
+      "addedAt": "2026-11-29"
+    },
+    {
       "id": "simsim-arcade-leaf-walk",
       "title": "바스락",
       "description": "가을 길을 걸으며 바삭한 낙엽을 찾아 밟는 1인칭 산책 게임. 점수도 끝도 없어요.",
