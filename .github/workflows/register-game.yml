@@ -49,16 +49,6 @@ jobs:
           git commit -m "게임 등록: $TITLE (#$ISSUE_NUMBER)"
           git push
 
-      # 봇(GITHUB_TOKEN)의 push 는 다른 워크플로를 깨우지 않아서, 여기서 바로 사이트를 배포
-      - name: 사이트 배포
-        env:
-          VERCEL_ORG_ID: team_Cw1qZbDzDIqWDpgosZLJlwcS
-          VERCEL_PROJECT_ID: prj_Q31SLIifYOFuUNlybaec08OGV8QF
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: |
-          if [ -z "$VERCEL_TOKEN" ]; then echo "::warning::VERCEL_TOKEN 시크릿이 없어서 배포를 건너뛰어요"; exit 0; fi
-          npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
-
       - name: 성공 댓글 · 이슈 닫기
         uses: actions/github-script@v7
         env:
