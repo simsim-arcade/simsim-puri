@@ -223,3 +223,25 @@ dialog > p:not(.dialog-badge) { color: #666; line-height: 1.6; }
   .progress { grid-column: 1; }
   footer button { float: none; display: block; margin: 8px auto 0; }
 }
+
+/* ── 실제 플레이 가능한 게임 ── */
+.thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.game-card.playable .thumb { border-color: var(--deep-orange); }
+.game-card.playable p { color: var(--deep-orange); font-weight: bold; }
+.dialog-art.has-image { width: 100%; height: auto; aspect-ratio: 16 / 10; overflow: hidden; }
+.dialog-art.has-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dialog-badge.live { background: #11a84a; }
+.dialog-info { display: grid; gap: 4px; margin: 0 0 14px; padding: 8px 10px; border: 1px dashed #c9c9c9; color: #555; font-size: 12px; text-align: left; }
+.dialog-info b { color: var(--navy); }
+
+/* ── 게임 플레이 화면 ── */
+body.playing { overflow: hidden; }
+.game-player { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: #050912; }
+.game-player[hidden] { display: none; }
+.player-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; color: white; background: var(--navy); border-bottom: 3px solid var(--orange); font-size: 13px; }
+.player-bar strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.player-tools { display: flex; gap: 6px; flex-shrink: 0; }
+.player-tools button, .player-tools a { padding: 5px 10px; color: #111; background: #ffe400; border: 0; font-size: 12px; font-weight: bold; text-decoration: none; box-shadow: 2px 2px 0 rgba(0,0,0,.35); cursor: pointer; }
+.player-tools #playerClose { color: white; background: var(--deep-orange); }
+.game-player iframe { flex: 1; width: 100%; border: 0; background: #000; }
+@media (max-width: 560px) { .player-tools #playerFullscreen { display: none; } }

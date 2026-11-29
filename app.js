@@ -1,0 +1,184 @@
+// 게임 목록은 games.json 에서 불러옴 (등록 요청이 승인되면 자동으로 추가됨)
+let games = [];
+const isPlayable = game => Boolean(game.playUrl);
+
+const grid = document.querySelector("#gameGrid");
+const ranking = document.querySelector("#ranking");
+const searchInput = document.querySelector("#searchInput");
+const resultLabel = document.querySelector("#resultLabel");
+const emptyState = document.querySelector("#emptyState");
+const dialog = document.querySelector("#gameDialog");
+let activeCategory = "전체";
+let quickFilter = null;
+
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+function gameCard(game, index) {
+  const playable = isPlayable(game);
+  const sticker = playable ? "PLAY" : index < 4 ? "NEW" : game.plays > 6000 ? "HOT" : "추천";
+  const art = playable && game.thumbnail
+    ? `<img class="thumb-img" src="${escapeHtml(game.thumbnail)}" alt="" loading="lazy">`
+    : `<span class="thumb-art">${escapeHtml(game.emoji)}</span><span class="spark">✦</span>`;
+  const meta = playable ? `${escapeHtml(game.category)} · 지금 플레이 가능` : `${escapeHtml(game.category)} · ${(game.plays || 0).toLocaleString()}번 플레이`;
+  return `
+    <button class="game-card${playable ? " playable" : ""}" data-id="${escapeHtml(game.id)}" aria-label="${escapeHtml(game.title)} 자세히 보기">
+      <span class="thumb" data-sticker="${sticker}" style="--card-bg:${escapeHtml(game.bg || "linear-gradient(135deg,#ffe45b,#ff7a00)")};--art-rotate:${escapeHtml(game.rotate || "0deg")}">
+        ${art}
+      </span>
+      <h3>${escapeHtml(game.title)}</h3>
+      <p>${meta}</p>
+    </button>`;
+}
+
+function filteredGames() {
+  const query = searchInput.value.trim().toLowerCase();
+  return games.filter(game => {
+    const categoryMatch = activeCategory === "전체" || game.category === activeCategory;
+    const searchMatch = !query || `${game.title} ${game.category} ${game.description}`.toLowerCase().includes(query);
+    const quickMatch = quickFilter === "popular" ? (game.plays || 0) >= 6000 : quickFilter === "short" ? game.short : quickFilter === "zero" ? game.zero : true;
+    return categoryMatch && searchMatch && quickMatch;
+  });
+}
+
+function render() {
+  const list = filteredGames();
+  grid.innerHTML = list.map(gameCard).join("");
+  emptyState.hidden = list.length !== 0;
+  grid.hidden = list.length === 0;
+  resultLabel.textContent = list.length ? `총 ${list.length}개의 수상한 게임` : "게임 실종 사건 발생";
+}
+
+let dialogGame = null;
+function openGame(id) {
+  const game = games.find(item => String(item.id) === String(id));
+  if (!game) return;
+  dialogGame = game;
+  const playable = isPlayable(game);
+  document.querySelector("#dialogTitle").textContent = game.title;
+  document.querySelector("#dialogDescription").textContent = game.description;
+  const art = document.querySelector("#dialogArt");
+  art.replaceChildren();
+  art.classList.toggle("has-image", Boolean(playable && game.thumbnail));
+  if (playable && game.thumbnail) {
+    const img = document.createElement("img");
+    img.src = game.thumbnail; img.alt = "";
+    art.append(img);
+  } else art.textContent = game.emoji;
+  art.style.setProperty("--dialog-bg", game.bg || "#ffe400");
+  document.querySelector(".dialog-badge").textContent = playable ? "지금 플레이 가능" : "COMING SOON";
+  document.querySelector(".dialog-badge").classList.toggle("live", playable);
+  const info = document.querySelector("#dialogInfo");
+  info.replaceChildren();
+  if (playable) {
+    for (const [label, value] of [["조작", game.controls], ["만든 사람", game.author]]) {
+      if (!value) continue;
+      const row = document.createElement("span");
+      const b = document.createElement("b"); b.textContent = label;
+      row.append(b, ` ${value}`);
+      info.append(row);
+    }
+  }
+  info.hidden = !info.childElementCount;
+  document.querySelector(".dialog-action").textContent = playable ? "▶ 지금 플레이" : "개발자 재촉하기";
+  document.querySelector(".nag-message").textContent = "";
+  dialog.showModal();
+}
+
+// ── 게임 플레이 화면 (사이트 안에서 전체 화면으로) ──
+const player = document.querySelector("#gamePlayer");
+const frame = document.querySelector("#gameFrame");
+function playGame(game, { updateHash = true } = {}) {
+  if (!isPlayable(game)) return;
+  if (dialog.open) dialog.close();
+  document.querySelector("#playerTitle").textContent = game.title;
+  document.querySelector("#playerNewTab").href = game.playUrl;
+  frame.src = game.playUrl;
+  player.hidden = false;
+  document.body.classList.add("playing");
+  frame.focus();
+  if (updateHash) history.pushState(null, "", `#play/${encodeURIComponent(game.id)}`);
+}
+function closePlayer({ updateHash = true } = {}) {
+  if (player.hidden) return;
+  player.hidden = true;
+  frame.src = "about:blank";
+  document.body.classList.remove("playing");
+  if (document.fullscreenElement) document.exitFullscreen?.();
+  if (updateHash) history.pushState(null, "", location.pathname + location.search);
+}
+function syncFromHash() {
+  const match = location.hash.match(/^#play\/(.+)$/);
+  const game = match && games.find(item => item.id === decodeURIComponent(match[1]));
+  if (game) playGame(game, { updateHash: false });
+  else closePlayer({ updateHash: false });
+}
+document.querySelector("#playerClose").addEventListener("click", () => closePlayer());
+document.querySelector("#playerFullscreen").addEventListener("click", () => player.requestFullscreen?.());
+addEventListener("popstate", syncFromHash);
+
+function selectRandom() {
+  const pool = filteredGames().length ? filteredGames() : games;
+  openGame(pool[Math.floor(Math.random() * pool.length)].id);
+}
+
+
+document.querySelectorAll(".nav-item").forEach(button => {
+  button.addEventListener("click", () => {
+    activeCategory = button.dataset.category;
+    quickFilter = null;
+    document.querySelectorAll(".nav-item").forEach(item => item.classList.toggle("active", item === button));
+    render();
+  });
+});
+
+document.querySelectorAll("[data-quick]").forEach(button => {
+  button.addEventListener("click", () => {
+    quickFilter = button.dataset.quick === "new" ? null : button.dataset.quick;
+    activeCategory = "전체";
+    document.querySelectorAll(".nav-item").forEach((item, index) => item.classList.toggle("active", index === 0));
+    render();
+  });
+});
+
+grid.addEventListener("click", event => {
+  const card = event.target.closest(".game-card");
+  if (card) openGame(card.dataset.id);
+});
+ranking.addEventListener("click", event => {
+  const item = event.target.closest("li");
+  if (item) openGame(item.dataset.id);
+});
+
+document.querySelector("#searchButton").addEventListener("click", render);
+searchInput.addEventListener("input", render);
+searchInput.addEventListener("keydown", event => { if (event.key === "Enter") render(); });
+document.querySelector("#randomGame").addEventListener("click", selectRandom);
+document.querySelector("#luckyButton").addEventListener("click", selectRandom);
+document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+document.querySelector(".dialog-action").addEventListener("click", () => {
+  if (dialogGame && isPlayable(dialogGame)) { playGame(dialogGame); return; }
+  document.querySelector(".nag-message").textContent = "개발자가 압박감을 느끼기 시작했습니다…";
+});
+document.querySelector("#topButton").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+const count = 1280 + Math.floor(Math.random() * 350);
+document.querySelector("#visitorCount").textContent = count.toLocaleString();
+
+async function loadGames() {
+  try {
+    const response = await fetch("./games.json", { cache: "no-cache" });
+    const data = await response.json();
+    // 실제로 플레이 가능한 게임을 먼저, 그 안에서는 최근 등록 순
+    games = data.games.slice().sort((a, b) => Number(isPlayable(b)) - Number(isPlayable(a)) || String(b.addedAt || "").localeCompare(String(a.addedAt || "")));
+  } catch (error) {
+    console.error(error);
+    resultLabel.textContent = "게임 목록을 불러오지 못했어요";
+  }
+  document.querySelector("#gameCount").textContent = games.length;
+  ranking.innerHTML = [...games].sort((a, b) => (b.plays || 0) - (a.plays || 0)).slice(0, 5)
+    .map(game => `<li data-id="${escapeHtml(game.id)}"><span>${escapeHtml(game.title)}</span><small>▲</small></li>`).join("");
+  render();
+  syncFromHash();
+}
+loadGames();

@@ -32,7 +32,7 @@
     <main class="portal-layout">
       <aside class="left-rail">
         <section class="counter-box" aria-label="사이트 통계">
-          <div><span>전체 게임</span><strong>12</strong></div>
+          <div><span>전체 게임</span><strong id="gameCount">-</strong></div>
           <div><span>오늘 방문</span><strong id="visitorCount">1,337</strong></div>
         </section>
 
@@ -78,7 +78,7 @@
         <section class="featured">
           <div class="section-heading">
             <h1><span>NEW</span> 따끈따끈 신작게임</h1>
-            <p id="resultLabel">총 12개의 수상한 게임</p>
+            <p id="resultLabel">게임 불러오는 중…</p>
           </div>
           <div class="game-grid" id="gameGrid"></div>
           <div class="empty-state" id="emptyState" hidden>
@@ -109,9 +109,22 @@
       <p class="dialog-badge">COMING SOON</p>
       <h2 id="dialogTitle"></h2>
       <p id="dialogDescription"></p>
+      <p class="dialog-info" id="dialogInfo" hidden></p>
       <button class="dialog-action">개발자 재촉하기</button>
       <small class="nag-message" aria-live="polite"></small>
     </dialog>
+
+    <section class="game-player" id="gamePlayer" hidden aria-label="게임 플레이">
+      <div class="player-bar">
+        <strong id="playerTitle"></strong>
+        <span class="player-tools">
+          <button id="playerFullscreen" type="button">전체화면</button>
+          <a id="playerNewTab" href="#" target="_blank" rel="noopener">새 창에서 열기</a>
+          <button id="playerClose" type="button" aria-label="게임 닫기">닫기 ✕</button>
+        </span>
+      </div>
+      <iframe id="gameFrame" title="게임 화면" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
+    </section>
 
     <script src="./app.js"></script>
   </body>
