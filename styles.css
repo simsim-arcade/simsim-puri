@@ -129,7 +129,7 @@ button { cursor: pointer; }
 .mini-ad b { margin-top: 7px; font-size: 21px; line-height: 1.15; text-shadow: 2px 2px rgba(0,0,0,.25); }
 .mini-ad small { margin-top: 9px; }
 .ad-purple { background: linear-gradient(135deg, #be3fd6, #5539ad); }
-.ad-blue { background: linear-gradient(135deg, #0dbcd1, #1766bd); }
+.ad-blue { background: linear-gradient(135deg, #087f91, #1766bd); } /* 링크라서 흰 글자 대비 4.5:1 이상 */
 
 .content { min-width: 0; }
 .search-panel { padding: 15px; display: grid; grid-template-columns: auto 1fr auto auto; gap: 7px; align-items: center; background: white; border: 1px solid #aaa; box-shadow: inset 0 0 0 4px #f1f1f1; }
