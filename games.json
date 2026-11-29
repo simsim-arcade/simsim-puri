@@ -1,21 +1,6 @@
 {
   "games": [
     {
-      "id": "simsim-arcade-leaf-walk",
-      "title": "바스락",
-      "description": "가을 길을 걸으며 바삭한 낙엽을 찾아 밟는 1인칭 산책 게임. 점수도 끝도 없어요.",
-      "author": "심심풀이 사장님",
-      "category": "황당",
-      "emoji": "🍂",
-      "thumbnail": "https://simsim-leaf-walk.vercel.app/thumbnail.jpg",
-      "playUrl": "https://simsim-leaf-walk.vercel.app/",
-      "repo": "https://github.com/simsim-arcade/leaf-walk",
-      "controls": "WASD 걷기 · 끌어서 둘러보기 · 클릭으로 꾹 밟기 / 모바일: 스틱 + 톡",
-      "short": false,
-      "zero": true,
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "simsim-arcade-slam-signal-festival",
       "title": "SLAM SIGNAL",
       "description": "록 페스티벌의 깃발러가 되어 박자에 맞춰 깃발을 들고 관객 슬램을 지휘하는 리듬 게임.",
