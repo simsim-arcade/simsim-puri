@@ -252,3 +252,6 @@ a.mini-ad:hover b { text-decoration: underline; }
 .zone-cta { justify-self: end; padding: 11px 18px; color: white; background: var(--deep-orange); border: 2px solid #8a2400; font-weight: bold; text-decoration: none; box-shadow: 3px 3px 0 #333; white-space: nowrap; }
 .zone-cta:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #333; }
 @media (max-width: 900px) { .zone-cta { grid-column: 1 / -1; justify-self: stretch; text-align: center; } }
+
+/* 플레이 수 */
+.game-card .plays { font-weight: 800; }

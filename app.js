@@ -1,5 +1,7 @@
 // 게임 목록은 games.json 에서 불러옴 (등록 요청이 승인되면 자동으로 추가됨)
 let games = [];
+let plays = null;   // { 게임 id: 플레이 수 } — 서버에서 불러옴 (못 불러오면 표시 안 함)
+const playCount = game => (plays ? plays[game.id] || 0 : null);
 const isPlayable = game => Boolean(game.playUrl);
 
 const grid = document.querySelector("#gameGrid");
@@ -19,7 +21,10 @@ function gameCard(game, index) {
   const art = playable && game.thumbnail
     ? `<img class="thumb-img" src="${escapeHtml(game.thumbnail)}" alt="" loading="lazy">`
     : `<span class="thumb-art">${escapeHtml(game.emoji)}</span><span class="spark">✦</span>`;
-  const meta = playable ? `${escapeHtml(game.category)} · 지금 플레이 가능` : `${escapeHtml(game.category)} · ${(game.plays || 0).toLocaleString()}번 플레이`;
+  const count = playCount(game);
+  const meta = playable
+    ? `${escapeHtml(game.category)} · ${count === null ? "지금 플레이 가능" : `<span class="plays">▶ ${count.toLocaleString()}번 플레이</span>`}`
+    : `${escapeHtml(game.category)} · COMING SOON`;
   return `
     <button class="game-card${playable ? " playable" : ""}" data-id="${escapeHtml(game.id)}" aria-label="${escapeHtml(game.title)} 자세히 보기">
       <span class="thumb" data-sticker="${sticker}" style="--card-bg:${escapeHtml(game.bg || "linear-gradient(135deg,#ffe45b,#ff7a00)")};--art-rotate:${escapeHtml(game.rotate || "0deg")}">
@@ -70,7 +75,8 @@ function openGame(id) {
   const info = document.querySelector("#dialogInfo");
   info.replaceChildren();
   if (playable) {
-    for (const [label, value] of [["조작", game.controls], ["만든 사람", game.author]]) {
+    const count = playCount(game);
+    for (const [label, value] of [["조작", game.controls], ["만든 사람", game.author], ["플레이", count === null ? "" : `${count.toLocaleString()}번`]]) {
       if (!value) continue;
       const row = document.createElement("span");
       const b = document.createElement("b"); b.textContent = label;
@@ -96,6 +102,7 @@ function playGame(game, { updateHash = true } = {}) {
   player.hidden = false;
   document.body.classList.add("playing");
   frame.focus();
+  countPlay(game);
   if (updateHash) history.pushState(null, "", `#play/${encodeURIComponent(game.id)}`);
 }
 function closePlayer({ updateHash = true } = {}) {
@@ -163,6 +170,27 @@ document.querySelector(".dialog-action").addEventListener("click", () => {
 document.querySelector("#topButton").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
 
+// 플레이 수: 게임을 열 때 한 번 셈 (같은 브라우저는 30분에 한 번)
+async function loadPlays() {
+  try {
+    const res = await fetch("/api/plays");
+    if (!res.ok) return;
+    plays = (await res.json()).plays || {};
+    render();
+  } catch { /* 플레이 수 없이도 사이트는 동작 */ }
+}
+
+function countPlay(game) {
+  const key = `simsim-played:${game.id}`;
+  const last = Number(localStorage.getItem(key) || 0);
+  if (Date.now() - last < 30 * 60 * 1000) return;
+  localStorage.setItem(key, String(Date.now()));
+  fetch("/api/plays", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: game.id }) })
+    .then(res => (res.ok ? res.json() : null))
+    .then(data => { if (data && plays) { plays[game.id] = data.plays; render(); } })
+    .catch(() => {});
+}
+
 async function loadGames() {
   try {
     const response = await fetch("./games.json", { cache: "no-cache" });
@@ -180,5 +208,6 @@ async function loadGames() {
     .map(game => `<li data-id="${escapeHtml(game.id)}"><span>${escapeHtml(game.title)}</span><small>${escapeHtml(String(game.addedAt || "").slice(5).replace("-", "."))}</small></li>`).join("");
   render();
   syncFromHash();
+  loadPlays();
 }
 loadGames();
