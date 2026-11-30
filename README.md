@@ -42,6 +42,14 @@ npx vercel deploy --prod
 | `flags.short` | 3분이면 끝나는 게임이면 `true` → "3분컷" 메뉴 |
 | `flags.zero` | 생각 없이 해도 되는 게임이면 `true` → "무지성" 메뉴 |
 | `controls` | 조작법 한 줄 |
+| `i18n` | (선택) 다른 언어 번역. `en` · `ja` · `zh` · `fr` · `de` 마다 `title` · `description` · `controls` · `author` 를 넣어요. 없는 항목은 한국어로 보여요 |
+
+```json
+"i18n": {
+  "en": { "title": "Rustle", "description": "A first-person autumn stroll…", "controls": "WASD to walk" },
+  "ja": { "title": "カサカサ", "description": "秋の道を歩きながら…" }
+}
+```
 
 넣은 다음 **다시 배포**해서 `https://내-게임-주소/simsim.json` 이 열리는지 확인해 주세요.
 
@@ -64,6 +72,7 @@ npx vercel deploy --prod
 |---|---|
 | `index.html` · `styles.css` · `app.js` | 사이트 (빌드 없는 정적 파일) |
 | `games.json` | 게임 목록. `playUrl` 이 있으면 플레이 가능, 없으면 COMING SOON |
+| `i18n.js` | 사이트 문구 번역 (한국어 · English · 日本語 · 中文 · Français · Deutsch). 주소에 `?lang=en` 을 붙이면 그 언어로 열려요 |
 | `scripts/register-game.mjs` | 등록 요청 → `games.json` 반영 |
 | `.github/ISSUE_TEMPLATE/register-game.yml` | 등록 요청 양식 |
 | `.github/workflows/register-game.yml` | `승인` 라벨 → 자동 등록 |

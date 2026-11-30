@@ -13,7 +13,39 @@
       "controls": "그릇 골라 난간에 놓기 · 모이·물 골라 꾹 눌러 붓기 · 끌어서 둘러보기 · 관찰하기",
       "short": false,
       "zero": true,
-      "addedAt": "2026-11-29"
+      "addedAt": "2026-11-29",
+      "i18n": {
+        "en": {
+          "title": "A Handful of Seeds",
+          "description": "Set bowls of seeds and water on a balcony railing overlooking the forest, and little birds fly in to peck away. Crunchy, cozy ASMR.",
+          "controls": "Pick a bowl and tap the railing · Pick seeds or water and hold to pour · Drag to look around · Observe",
+          "author": "SimsimPuri"
+        },
+        "ja": {
+          "title": "ひとにぎりのエサ",
+          "description": "森が見えるベランダの手すりに器を置いて、エサと水を入れておくと、小鳥が飛んできてついばんでいきます。カリカリASMRで癒やしのひととき。",
+          "controls": "器を選んで手すりに置く · エサ・水を選んで長押しで注ぐ · ドラッグで見回す · 観察する",
+          "author": "シムシムプリ"
+        },
+        "zh": {
+          "title": "一把鸟食",
+          "description": "在看得见森林的阳台栏杆上摆好碗,倒上鸟食和水,小鸟就会飞来啄着吃。沙沙作响的治愈ASMR。",
+          "controls": "选碗放到栏杆上 · 选鸟食或水长按倒入 · 拖动环顾四周 · 观察",
+          "author": "SimsimPuri"
+        },
+        "fr": {
+          "title": "Une poignée de graines",
+          "description": "Posez des bols de graines et d’eau sur la rambarde d’un balcon face à la forêt : les petits oiseaux viennent picorer. Un moment ASMR tout doux.",
+          "controls": "Choisir un bol et toucher la rambarde · Choisir graines ou eau et maintenir pour verser · Glisser pour regarder · Observer",
+          "author": "SimsimPuri"
+        },
+        "de": {
+          "title": "Eine Handvoll Körner",
+          "description": "Stell Schälchen mit Körnern und Wasser auf ein Balkongeländer mit Blick auf den Wald, und kleine Vögel kommen zum Picken vorbei. Knuspriges, gemütliches ASMR.",
+          "controls": "Schale wählen und aufs Geländer tippen · Körner oder Wasser wählen und gedrückt halten · Ziehen zum Umsehen · Beobachten",
+          "author": "SimsimPuri"
+        }
+      }
     },
     {
       "id": "simsim-arcade-leaf-walk",
@@ -28,7 +60,39 @@
       "controls": "WASD 걷기 · 끌어서 둘러보기 · 클릭으로 꾹 밟기 / 모바일: 스틱 + 톡",
       "short": false,
       "zero": true,
-      "addedAt": "2026-11-29"
+      "addedAt": "2026-11-29",
+      "i18n": {
+        "en": {
+          "title": "Rustle",
+          "description": "A first-person autumn stroll where you hunt for the crunchiest leaves and step on them. No score, no ending.",
+          "controls": "WASD to walk · Drag to look around · Click to stomp / Mobile: stick + tap",
+          "author": "The SimsimPuri boss"
+        },
+        "ja": {
+          "title": "カサカサ",
+          "description": "秋の道を歩きながら、カリッと乾いた落ち葉を探して踏む一人称散歩ゲーム。スコアも終わりもありません。",
+          "controls": "WASDで歩く · ドラッグで見回す · クリックでぎゅっと踏む / スマホ: スティック + タップ",
+          "author": "シムシムプリの店長"
+        },
+        "zh": {
+          "title": "沙沙",
+          "description": "走在秋天的路上,寻找最脆的落叶踩下去的第一人称散步游戏。没有分数,也没有终点。",
+          "controls": "WASD 行走 · 拖动环顾四周 · 点击用力踩 / 手机: 摇杆 + 轻点",
+          "author": "SimsimPuri 老板"
+        },
+        "fr": {
+          "title": "Froissement",
+          "description": "Une balade d’automne à la première personne : trouvez les feuilles les plus croustillantes et marchez dessus. Ni score, ni fin.",
+          "controls": "ZQSD/WASD pour marcher · Glisser pour regarder · Clic pour écraser / Mobile : stick + toucher",
+          "author": "Le patron de SimsimPuri"
+        },
+        "de": {
+          "title": "Raschel",
+          "description": "Ein herbstlicher Spaziergang aus der Ich-Perspektive: Such die knusprigsten Blätter und tritt drauf. Keine Punkte, kein Ende.",
+          "controls": "WASD zum Gehen · Ziehen zum Umsehen · Klick zum Drauftreten / Mobil: Stick + Tippen",
+          "author": "Der SimsimPuri-Chef"
+        }
+      }
     },
     {
       "id": "simsim-arcade-slam-signal-festival",
@@ -43,7 +107,34 @@
       "controls": "SPACE 깃발 신호 · 모바일: SLAM 버튼",
       "short": true,
       "zero": false,
-      "addedAt": "2026-11-29"
+      "addedAt": "2026-11-29",
+      "i18n": {
+        "en": {
+          "description": "Be the flag bearer at a rock festival: raise your flag on the beat and conduct the crowd’s mosh pit in this rhythm game.",
+          "controls": "SPACE for flag signal · Mobile: SLAM button",
+          "author": "The SimsimPuri boss"
+        },
+        "ja": {
+          "description": "ロックフェスの旗振り役になって、ビートに合わせて旗を上げ、観客のモッシュを指揮するリズムゲーム。",
+          "controls": "SPACEで旗の合図 · スマホ: SLAMボタン",
+          "author": "シムシムプリの店長"
+        },
+        "zh": {
+          "description": "化身摇滚音乐节的举旗手,跟着节拍举起旗子,指挥观众冲撞(Slam)的节奏游戏。",
+          "controls": "空格键 举旗信号 · 手机: SLAM 按钮",
+          "author": "SimsimPuri 老板"
+        },
+        "fr": {
+          "description": "Devenez le porte-drapeau d’un festival rock : levez votre drapeau en rythme et dirigez le pogo du public dans ce jeu de rythme.",
+          "controls": "ESPACE pour le signal · Mobile : bouton SLAM",
+          "author": "Le patron de SimsimPuri"
+        },
+        "de": {
+          "description": "Werde Fahnenträger auf einem Rockfestival: Heb die Fahne im Takt und dirigiere den Moshpit des Publikums in diesem Rhythmusspiel.",
+          "controls": "LEERTASTE für das Fahnensignal · Mobil: SLAM-Taste",
+          "author": "Der SimsimPuri-Chef"
+        }
+      }
     }
   ]
 }

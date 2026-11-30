@@ -24,16 +24,21 @@ button, input { font: inherit; }
 button { cursor: pointer; }
 
 .top-strip {
-  height: 24px;
-  padding: 4px calc((100% - 1120px) / 2);
+  min-height: 26px;
+  padding: 2px calc((100% - 1120px) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
   color: #666;
   background: #f8f8f8;
   border-bottom: 1px solid #bbb;
   font-size: 11px;
-  text-align: right;
   white-space: nowrap;
-  overflow: hidden;
 }
+.top-strip > span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.lang-picker { flex: none; display: inline-flex; align-items: center; gap: 3px; }
+.lang-picker select { height: 20px; padding: 0 2px; color: var(--navy); background: #fff; border: 1px solid #9faaba; font: inherit; font-weight: bold; cursor: pointer; }
 
 .site-header {
   max-width: 1120px;
@@ -77,6 +82,7 @@ button { cursor: pointer; }
   border: 0;
   border-right: 1px solid rgba(255,255,255,.4);
   font-weight: 900;
+  line-height: 1.15;
   text-shadow: 1px 1px #9e2d00;
 }
 .nav-item:hover, .nav-item.active { background: #df3300; color: #fff200; }
@@ -93,7 +99,7 @@ button { cursor: pointer; }
   border: 1px solid #aaa;
   border-top: 0;
 }
-.ticker b { background: var(--blue); color: white; padding: 3px 9px; }
+.ticker b { background: var(--blue); color: white; padding: 3px 9px; white-space: nowrap; flex: none; }
 .ticker span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ticker-date { margin-left: auto; color: #888; font-size: 11px; }
 
@@ -117,7 +123,7 @@ button { cursor: pointer; }
 .ranking span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ranking small { margin-left: auto; color: #e43a00; }
 
-.random-banner { width: 100%; padding: 12px 8px; display: grid; grid-template-columns: 50px 1fr; text-align: left; background: linear-gradient(135deg, #fff900, #ff9d00); border: 2px solid #e65b00; box-shadow: inset 0 0 0 2px white; }
+.random-banner { width: 100%; padding: 12px 8px; display: grid; align-content: center; grid-template-columns: 50px 1fr; text-align: left; background: linear-gradient(135deg, #fff900, #ff9d00); border: 2px solid #e65b00; box-shadow: inset 0 0 0 2px white; }
 .random-icon { grid-row: span 2; display: grid; place-items: center; width: 43px; height: 43px; border: 3px solid #222; background: white; border-radius: 50%; color: var(--deep-orange); font: 900 30px/1 Arial; transform: rotate(-9deg); }
 .random-banner b { align-self: end; font-size: 16px; }
 .random-banner small { font-size: 10px; }
@@ -145,10 +151,10 @@ button { cursor: pointer; }
 .quick-row span { margin-left: auto; font-size: 11px; color: #6d7785; }
 
 .featured { margin-top: 8px; background: white; border: 1px solid #aaa; }
-.section-heading { display: flex; align-items: center; padding: 9px 12px; border-bottom: 3px solid var(--navy); background: linear-gradient(#fff, #eee); }
+.section-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 10px; padding: 9px 12px; border-bottom: 3px solid var(--navy); background: linear-gradient(#fff, #eee); }
 .section-heading h1 { margin: 0; font-size: 16px; }
 .section-heading h1 span { display: inline-block; margin-right: 5px; color: white; background: var(--deep-orange); padding: 3px 5px; transform: rotate(-4deg); font-size: 11px; }
-.section-heading p { margin: 0 0 0 auto; color: #777; font-size: 11px; }
+.section-heading p { margin: 0 0 0 auto; color: #777; font-size: 11px; white-space: nowrap; }
 
 .game-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 10px; padding: 12px; }
 .game-card { position: relative; min-width: 0; padding: 0; border: 0; background: transparent; text-align: left; color: inherit; }
@@ -176,6 +182,7 @@ button { cursor: pointer; }
 
 footer { max-width: 1120px; margin: 10px auto 25px; padding: 14px 10px; color: #777; background: #fff; border: 1px solid #aaa; text-align: center; font-size: 11px; }
 footer strong { color: var(--deep-orange); }
+footer .copy { white-space: nowrap; }
 footer button { float: right; border: 0; background: transparent; color: var(--blue); }
 
 dialog { width: min(390px, calc(100% - 30px)); padding: 25px; border: 4px solid var(--orange); box-shadow: 8px 8px 0 rgba(0,0,0,.28); text-align: center; }
@@ -189,14 +196,15 @@ dialog > p:not(.dialog-badge) { color: #666; line-height: 1.6; }
 .nag-message { display: block; min-height: 18px; margin-top: 12px; color: var(--deep-orange); }
 
 @media (max-width: 820px) {
-  .top-strip { padding: 4px 8px; }
+  .top-strip { padding: 2px 8px; }
   .site-header { grid-template-columns: 1fr; }
   .logo { min-height: 82px; justify-content: center; }
   .logo small { left: 50%; transform: translateX(-50%); white-space: nowrap; }
   .main-nav { grid-template-columns: repeat(3, 1fr); }
   .nav-item { min-height: 40px; }
   .portal-layout { grid-template-columns: 1fr; margin: 7px; }
-  .left-rail { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .left-rail { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; align-items: start; }
+  .left-rail > .random-banner, .left-rail > .mini-ad { align-self: stretch; }
   .left-rail > * { margin: 0; }
   .mini-ad { display: none; }
   .search-panel { grid-template-columns: auto 1fr auto; }
@@ -244,7 +252,12 @@ body.playing { overflow: hidden; }
 .player-tools button, .player-tools a { padding: 5px 10px; color: #111; background: #ffe400; border: 0; font-size: 12px; font-weight: bold; text-decoration: none; box-shadow: 2px 2px 0 rgba(0,0,0,.35); cursor: pointer; }
 .player-tools #playerClose { color: white; background: var(--deep-orange); }
 .game-player iframe { flex: 1; width: 100%; border: 0; background: #000; }
-@media (max-width: 560px) { .player-tools #playerFullscreen { display: none; } }
+.player-bar strong { min-width: 0; }
+.nt-short { display: none; }
+@media (max-width: 560px) {
+  .player-tools #playerFullscreen, .nt-long { display: none; }
+  .nt-short { display: inline; font-size: 14px; }
+}
 
 /* 실제 동작하는 링크로 바뀐 칸 */
 a.mini-ad { display: block; text-decoration: none; }
@@ -255,3 +268,7 @@ a.mini-ad:hover b { text-decoration: underline; }
 
 /* 플레이 수 */
 .game-card .plays { font-weight: 800; }
+
+@media (max-width: 380px) {
+  .nav-item { font-size: 12px; padding: 0 3px; }
+}

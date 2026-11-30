@@ -2,6 +2,10 @@
 let games = [];
 let plays = null;   // { 게임 id: 플레이 수 } — 서버에서 불러옴 (못 불러오면 표시 안 함)
 const playCount = game => (plays ? plays[game.id] || 0 : null);
+const { t, gameText } = window.simsimI18n;
+const i18n = window.simsimI18n;
+const num = n => n.toLocaleString(i18n.lang);
+const catName = category => t(`cat.${category}`);
 const isPlayable = game => Boolean(game.playUrl);
 
 const grid = document.querySelector("#gameGrid");
@@ -17,20 +21,20 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&"
 
 function gameCard(game, index) {
   const playable = isPlayable(game);
-  const sticker = playable ? "PLAY" : index < 4 ? "NEW" : game.plays > 6000 ? "HOT" : "추천";
+  const sticker = playable ? "PLAY" : index < 4 ? "NEW" : game.plays > 6000 ? "HOT" : t("stickerPick");
   const art = playable && game.thumbnail
     ? `<img class="thumb-img" src="${escapeHtml(game.thumbnail)}" alt="" loading="lazy">`
     : `<span class="thumb-art">${escapeHtml(game.emoji)}</span><span class="spark">✦</span>`;
   const count = playCount(game);
   const meta = playable
-    ? `${escapeHtml(game.category)} · ${count === null ? "지금 플레이 가능" : `<span class="plays">▶ ${count.toLocaleString()}번 플레이</span>`}`
-    : `${escapeHtml(game.category)} · COMING SOON`;
+    ? `${escapeHtml(catName(game.category))} · ${count === null ? escapeHtml(t("playable")) : `<span class="plays">${escapeHtml(t("plays", { n: num(count) }))}</span>`}`
+    : `${escapeHtml(catName(game.category))} · ${escapeHtml(t("comingSoon"))}`;
   return `
-    <button class="game-card${playable ? " playable" : ""}" data-id="${escapeHtml(game.id)}" aria-label="${escapeHtml(game.title)} 자세히 보기">
+    <button class="game-card${playable ? " playable" : ""}" data-id="${escapeHtml(game.id)}" aria-label="${escapeHtml(t("details", { title: gameText(game, "title") }))}">
       <span class="thumb" data-sticker="${sticker}" style="--card-bg:${escapeHtml(game.bg || "linear-gradient(135deg,#ffe45b,#ff7a00)")};--art-rotate:${escapeHtml(game.rotate || "0deg")}">
         ${art}
       </span>
-      <h3>${escapeHtml(game.title)}</h3>
+      <h3>${escapeHtml(gameText(game, "title"))}</h3>
       <p>${meta}</p>
     </button>`;
 }
@@ -39,7 +43,8 @@ function filteredGames() {
   const query = searchInput.value.trim().toLowerCase();
   return games.filter(game => {
     const categoryMatch = activeCategory === "전체" || game.category === activeCategory;
-    const searchMatch = !query || `${game.title} ${game.category} ${game.description}`.toLowerCase().includes(query);
+    const haystack = [game.title, game.category, game.description, gameText(game, "title"), gameText(game, "description"), catName(game.category)].join(" ");
+    const searchMatch = !query || haystack.toLowerCase().includes(query);
     const quickMatch = quickFilter === "short" ? game.short : quickFilter === "zero" ? game.zero : true;
     return categoryMatch && searchMatch && quickMatch;
   });
@@ -50,7 +55,8 @@ function render() {
   grid.innerHTML = list.map(gameCard).join("");
   emptyState.hidden = list.length !== 0;
   grid.hidden = list.length === 0;
-  resultLabel.textContent = list.length ? `총 ${list.length}개의 수상한 게임` : "게임 실종 사건 발생";
+  resultLabel.textContent = list.length ? t("total", { n: num(list.length) }) : t("none");
+  resultLabel.removeAttribute("data-i18n");
 }
 
 let dialogGame = null;
@@ -59,8 +65,8 @@ function openGame(id) {
   if (!game) return;
   dialogGame = game;
   const playable = isPlayable(game);
-  document.querySelector("#dialogTitle").textContent = game.title;
-  document.querySelector("#dialogDescription").textContent = game.description;
+  document.querySelector("#dialogTitle").textContent = gameText(game, "title");
+  document.querySelector("#dialogDescription").textContent = gameText(game, "description");
   const art = document.querySelector("#dialogArt");
   art.replaceChildren();
   art.classList.toggle("has-image", Boolean(playable && game.thumbnail));
@@ -70,13 +76,13 @@ function openGame(id) {
     art.append(img);
   } else art.textContent = game.emoji;
   art.style.setProperty("--dialog-bg", game.bg || "#ffe400");
-  document.querySelector(".dialog-badge").textContent = playable ? "지금 플레이 가능" : "COMING SOON";
+  document.querySelector(".dialog-badge").textContent = playable ? t("playable") : t("comingSoon");
   document.querySelector(".dialog-badge").classList.toggle("live", playable);
   const info = document.querySelector("#dialogInfo");
   info.replaceChildren();
   if (playable) {
     const count = playCount(game);
-    for (const [label, value] of [["조작", game.controls], ["만든 사람", game.author], ["플레이", count === null ? "" : `${count.toLocaleString()}번`]]) {
+    for (const [label, value] of [[t("infoControls"), gameText(game, "controls")], [t("infoAuthor"), gameText(game, "author")], [t("infoPlays"), count === null ? "" : t("playsShort", { n: num(count) })]]) {
       if (!value) continue;
       const row = document.createElement("span");
       const b = document.createElement("b"); b.textContent = label;
@@ -85,9 +91,9 @@ function openGame(id) {
     }
   }
   info.hidden = !info.childElementCount;
-  document.querySelector(".dialog-action").textContent = playable ? "▶ 지금 플레이" : "개발자 재촉하기";
+  document.querySelector(".dialog-action").textContent = playable ? t("playNow") : t("nag");
   document.querySelector(".nag-message").textContent = "";
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
 }
 
 // ── 게임 플레이 화면 (사이트 안에서 전체 화면으로) ──
@@ -96,7 +102,7 @@ const frame = document.querySelector("#gameFrame");
 function playGame(game, { updateHash = true } = {}) {
   if (!isPlayable(game)) return;
   if (dialog.open) dialog.close();
-  document.querySelector("#playerTitle").textContent = game.title;
+  document.querySelector("#playerTitle").textContent = gameText(game, "title");
   document.querySelector("#playerNewTab").href = game.playUrl;
   frame.src = game.playUrl;
   player.hidden = false;
@@ -165,7 +171,7 @@ document.querySelector(".dialog-close").addEventListener("click", () => dialog.c
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 document.querySelector(".dialog-action").addEventListener("click", () => {
   if (dialogGame && isPlayable(dialogGame)) { playGame(dialogGame); return; }
-  document.querySelector(".nag-message").textContent = "개발자가 압박감을 느끼기 시작했습니다…";
+  document.querySelector(".nag-message").textContent = t("nagMessage");
 });
 document.querySelector("#topButton").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
@@ -199,15 +205,34 @@ async function loadGames() {
     games = data.games.slice().sort((a, b) => Number(isPlayable(b)) - Number(isPlayable(a)) || String(b.addedAt || "").localeCompare(String(a.addedAt || "")));
   } catch (error) {
     console.error(error);
-    resultLabel.textContent = "게임 목록을 불러오지 못했어요";
+    resultLabel.textContent = t("loadFail");
+    resultLabel.removeAttribute("data-i18n");
   }
-  document.querySelector("#gameCount").textContent = games.length;
-  document.querySelector("#zoneCount").textContent = games.length;
-  // 새로 올라온 게임 (등록 날짜 순)
-  ranking.innerHTML = [...games].sort((a, b) => String(b.addedAt || "").localeCompare(String(a.addedAt || ""))).slice(0, 5)
-    .map(game => `<li data-id="${escapeHtml(game.id)}"><span>${escapeHtml(game.title)}</span><small>${escapeHtml(String(game.addedAt || "").slice(5).replace("-", "."))}</small></li>`).join("");
-  render();
+  gamesLoaded = true;
+  renderAll();
   syncFromHash();
   loadPlays();
 }
+// 언어 바뀌면 다시 그리기
+let gamesLoaded = false;
+function renderAll() {
+  document.querySelector("#gameCount").textContent = gamesLoaded ? num(games.length) : "-";
+  document.querySelector("#zoneBody").innerHTML = t("zoneBody", { n: gamesLoaded ? num(games.length) : "-" });
+  if (!gamesLoaded) return;
+  // 새로 올라온 게임 (등록 날짜 순)
+  ranking.innerHTML = [...games].sort((a, b) => String(b.addedAt || "").localeCompare(String(a.addedAt || ""))).slice(0, 5)
+    .map(game => `<li data-id="${escapeHtml(game.id)}"><span>${escapeHtml(gameText(game, "title"))}</span><small>${escapeHtml(String(game.addedAt || "").slice(5).replace("-", "."))}</small></li>`).join("");
+  render();
+  if (dialog.open && dialogGame) openGame(dialogGame.id);
+  const playing = !player.hidden && games.find(game => frame.src && game.playUrl && frame.src.startsWith(game.playUrl));
+  if (playing) document.querySelector("#playerTitle").textContent = gameText(playing, "title");
+}
+
+const langSelect = document.querySelector("#langSelect");
+langSelect.innerHTML = i18n.LANGS.map(({ code, name }) => `<option value="${code}" lang="${code}">${name}</option>`).join("");
+langSelect.value = i18n.lang;
+langSelect.addEventListener("change", () => i18n.setLang(langSelect.value));
+i18n.onChange(code => { langSelect.value = code; renderAll(); });
+i18n.apply();
+renderAll();
 loadGames();

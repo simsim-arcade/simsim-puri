@@ -82,6 +82,24 @@ const entry = {
   addedAt: new Date().toISOString().slice(0, 10),
 };
 
+// 선택: 다른 언어 번역 { "en": { "title", "description", "controls", "author" }, "ja": … }
+const LANGS = ['en', 'ja', 'zh', 'fr', 'de'];
+const LIMITS = { title: 40, description: 160, controls: 120, author: 30 };
+if (meta.i18n && typeof meta.i18n === 'object') {
+  const i18n = {};
+  for (const lang of LANGS) {
+    const source = meta.i18n[lang];
+    if (!source || typeof source !== 'object') continue;
+    const fields = {};
+    for (const [field, max] of Object.entries(LIMITS)) {
+      const text = cleanText(source[field], max);
+      if (text) fields[field] = text;
+    }
+    if (Object.keys(fields).length) i18n[lang] = fields;
+  }
+  if (Object.keys(i18n).length) entry.i18n = i18n;
+}
+
 const data = JSON.parse(await readFile(GAMES_FILE, 'utf8'));
 const index = data.games.findIndex(game => game.id === id);
 let action;
