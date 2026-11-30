@@ -203,13 +203,18 @@ function renderStats() {
 }
 
 function countPlay(game) {
-  const key = `simsim-played:${game.id}`;
-  const last = Number(localStorage.getItem(key) || 0);
+  // 서버가 제대로 셌을 때만 "셌음" 표시를 남김 (서버가 꺼져 있을 땐 다음에 다시 시도)
+  const key = `simsim-play:${game.id}`;
+  let last = 0;
+  try { last = Number(localStorage.getItem(key) || 0); } catch { /* 무시 */ }
   if (Date.now() - last < 30 * 60 * 1000) return;
-  localStorage.setItem(key, String(Date.now()));
   fetch("/api/plays", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: game.id }) })
     .then(res => (res.ok ? res.json() : null))
-    .then(data => { if (data && plays) { plays[game.id] = data.plays; render(); renderStats(); } })
+    .then(data => {
+      if (!data) return;
+      try { localStorage.setItem(key, String(Date.now())); } catch { /* 무시 */ }
+      if (plays) { plays[game.id] = data.plays; render(); renderStats(); }
+    })
     .catch(() => {});
 }
 
