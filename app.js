@@ -177,13 +177,29 @@ document.querySelector("#topButton").addEventListener("click", () => window.scro
 
 
 // 플레이 수: 게임을 열 때 한 번 셈 (같은 브라우저는 30분에 한 번)
-async function loadPlays() {
+// 사이트 통계: 오늘 처음 온 브라우저면 방문 기록(POST), 아니면 읽기만(GET)
+let stats = null;
+async function loadStats() {
   try {
-    const res = await fetch("/api/plays");
+    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
+    let first = false;
+    try { first = localStorage.getItem("simsim-visit") !== today; } catch { /* 무시 */ }
+    const res = await fetch("/api/stats", { method: first ? "POST" : "GET" });
     if (!res.ok) return;
-    plays = (await res.json()).plays || {};
-    render();
-  } catch { /* 플레이 수 없이도 사이트는 동작 */ }
+    stats = await res.json();
+    if (first) try { localStorage.setItem("simsim-visit", today); } catch { /* 무시 */ }
+    plays = stats.plays || {};
+    renderAll();
+  } catch { /* 통계 없이도 사이트는 동작 */ }
+}
+
+function renderStats() {
+  const rows = document.querySelectorAll(".stat-live");
+  rows.forEach(row => { row.hidden = !stats; });
+  if (!stats) return;
+  document.querySelector("#todayVisitors").textContent = num(stats.visitors.today);
+  document.querySelector("#totalVisitors").textContent = num(stats.visitors.total);
+  document.querySelector("#totalPlays").textContent = num(Object.values(plays || {}).reduce((a, b) => a + b, 0));
 }
 
 function countPlay(game) {
@@ -193,7 +209,7 @@ function countPlay(game) {
   localStorage.setItem(key, String(Date.now()));
   fetch("/api/plays", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: game.id }) })
     .then(res => (res.ok ? res.json() : null))
-    .then(data => { if (data && plays) { plays[game.id] = data.plays; render(); } })
+    .then(data => { if (data && plays) { plays[game.id] = data.plays; render(); renderStats(); } })
     .catch(() => {});
 }
 
@@ -211,7 +227,7 @@ async function loadGames() {
   gamesLoaded = true;
   renderAll();
   syncFromHash();
-  loadPlays();
+  loadStats();
 }
 // 게임 올리기 · 제보: 사장님께 메일 (주소는 HTML 에 그대로 두지 않고 여기서 조립 → 스팸 수집 줄이기)
 const CONTACT = ["eunnaraes", "gmail.com"];
@@ -224,6 +240,7 @@ function updateContactLinks() {
 let gamesLoaded = false;
 function renderAll() {
   updateContactLinks();
+  renderStats();
   document.querySelector("#gameCount").textContent = gamesLoaded ? num(games.length) : "-";
   document.querySelector("#zoneBody").innerHTML = t("zoneBody", { n: gamesLoaded ? num(games.length) : "-" });
   if (!gamesLoaded) return;

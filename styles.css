@@ -115,6 +115,9 @@ button { cursor: pointer; }
 .counter-box div { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid #ddd; background: linear-gradient(#fff, #eee); }
 .counter-box div:last-child { border-bottom: 0; }
 .counter-box strong { color: var(--deep-orange); font-family: "Courier New", monospace; }
+.counter-box span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.counter-box strong { flex: none; margin-left: 8px; font-weight: bold; }
+.counter-box .stat-live[hidden] { display: none; }
 .rail-box h2 { margin: 0; padding: 8px; color: white; background: var(--blue); font-size: 13px; }
 .ranking { margin: 0; padding: 4px 8px 7px; list-style: none; counter-reset: rank; }
 .ranking li { counter-increment: rank; display: flex; gap: 6px; align-items: center; padding: 7px 2px; border-bottom: 1px dotted #bbb; cursor: pointer; }
