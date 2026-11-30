@@ -213,9 +213,17 @@ async function loadGames() {
   syncFromHash();
   loadPlays();
 }
+// 게임 올리기 · 제보: 사장님께 메일 (주소는 HTML 에 그대로 두지 않고 여기서 조립 → 스팸 수집 줄이기)
+const CONTACT = ["eunnaraes", "gmail.com"];
+function updateContactLinks() {
+  const href = `mailto:${CONTACT.join("@")}?subject=${encodeURIComponent(t("mailSubject"))}&body=${encodeURIComponent(t("mailBody"))}`;
+  document.querySelectorAll(".contact-link").forEach(link => { link.href = href; });
+}
+
 // 언어 바뀌면 다시 그리기
 let gamesLoaded = false;
 function renderAll() {
+  updateContactLinks();
   document.querySelector("#gameCount").textContent = gamesLoaded ? num(games.length) : "-";
   document.querySelector("#zoneBody").innerHTML = t("zoneBody", { n: gamesLoaded ? num(games.length) : "-" });
   if (!gamesLoaded) return;
