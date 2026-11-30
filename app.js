@@ -103,8 +103,11 @@ function playGame(game, { updateHash = true } = {}) {
   if (!isPlayable(game)) return;
   if (dialog.open) dialog.close();
   document.querySelector("#playerTitle").textContent = gameText(game, "title");
-  document.querySelector("#playerNewTab").href = game.playUrl;
-  frame.src = game.playUrl;
+  // 사이트 언어를 게임에도 알려 줌 (?lang=en 등 — 지원하는 게임만 반영, 나머지는 무시)
+  const url = new URL(game.playUrl);
+  url.searchParams.set("lang", i18n.lang);
+  document.querySelector("#playerNewTab").href = url.href;
+  frame.src = url.href;
   player.hidden = false;
   document.body.classList.add("playing");
   frame.focus();
