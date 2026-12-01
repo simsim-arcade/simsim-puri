@@ -1,6 +1,53 @@
 {
   "games": [
     {
+      "id": "simsim-arcade-dog-brush",
+      "title": "보송보송 빗질",
+      "description": "보리(골든 리트리버)·장군(셰퍼드)·누룽지(황구) 중 하나를 골라 엉킨 털을 결 따라 빗어 주는 1인칭 힐링 게임. 빗에 엉긴 털은 손으로 쭉 당겨 떼어 내요.",
+      "author": "심심풀이",
+      "category": "황당",
+      "emoji": "🐕",
+      "thumbnail": "https://simsim-dog-brush.vercel.app/thumbnail.jpg",
+      "playUrl": "https://simsim-dog-brush.vercel.app/",
+      "repo": "https://github.com/simsim-arcade/dog-brush",
+      "controls": "강아지를 골라 몸 위를 꾹 눌러 끌면 빗질 · 털 떼기 → 털 뭉치를 집어 당기기 · 빈 곳을 끌면 둘러보기 · 휠/두 손가락으로 가까이",
+      "short": false,
+      "zero": true,
+      "addedAt": "2026-12-01",
+      "i18n": {
+        "en": {
+          "title": "Fluffy Grooming",
+          "description": "Pick Bori (golden retriever), Janggun (German shepherd) or Nurungji (Korean yellow dog) and brush their tangled coat along the grain. Pinch the fur wad off the ",
+          "controls": "Pick a dog · Hold and drag on it to brush · Clean brush → pinch and pull the fur off · Drag empty space to look around ·",
+          "author": "SimsimPuri"
+        },
+        "ja": {
+          "title": "ふわふわブラッシング",
+          "description": "ボリ(ゴールデン)・チャングン(シェパード)・ヌルンジ(黄色い雑種)から一匹選んで、もつれた毛を毛並みに沿ってブラッシング。ブラシにたまった毛は手でつまんで引きはがします。",
+          "controls": "犬の体を押したままドラッグでブラッシング · 何もない所をドラッグで見回す · ホイール/ピンチで拡大 · ブラシの毛を取る",
+          "author": "シムシムプリ"
+        },
+        "zh": {
+          "title": "毛茸茸梳毛时间",
+          "description": "从宝里(金毛)、将军(德牧)、锅巴(黄狗)中选一只，顺着毛给它梳顺。梳子上缠的毛要用手捏住扯下来。",
+          "controls": "按住狗狗身体拖动来梳毛 · 拖动空白处环顾四周 · 滚轮/双指缩放 · 清理梳子上的毛",
+          "author": "SimsimPuri"
+        },
+        "fr": {
+          "title": "Brossage tout doux",
+          "description": "Choisissez Bori (golden), Janggun (berger allemand) ou Nurungji (chien jaune coréen) et brossez son poil emmêlé dans le bon sens. La bourre coincée dans la bros",
+          "controls": "Maintenir et glisser sur le chien pour brosser · Glisser dans le vide pour regarder autour · Molette/pincer pour zoomer ",
+          "author": "SimsimPuri"
+        },
+        "de": {
+          "title": "Flauschig gebürstet",
+          "description": "Wähle Bori (Golden Retriever), Janggun (Schäferhund) oder Nurungji (koreanischer gelber Hund) und bürste das verfilzte Fell in Wuchsrichtung. Die Haare in der B",
+          "controls": "Auf dem Hund gedrückt halten und ziehen zum Bürsten · Leere Stelle ziehen zum Umschauen · Mausrad/Pinch zum Zoomen · Bür",
+          "author": "SimsimPuri"
+        }
+      }
+    },
+    {
       "id": "simsim-arcade-bird-feeder",
       "title": "모이 한 줌",
       "description": "숲이 보이는 베란다 난간에 그릇을 놓고 모이와 물을 담아 두면, 새가 날아와 콕콕 쪼아 먹고 가요. 사각사각 ASMR 힐링.",
