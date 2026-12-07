@@ -1,6 +1,28 @@
 {
   "games": [
     {
+      "id": "simsim-arcade-pigeon-recon",
+      "title": "비둘기 수색대",
+      "description": "광장에 모이를 뿌려 비둘기 떼를 부르고, 한 마리씩 잡아 얼굴을 마주 보며 수배 물건을 문 범인 비둘기를 찾아요. 너무 몰리면 \"아악!\" 소리질러 정리.",
+      "author": "심심풀이",
+      "category": "황당",
+      "emoji": "🕊️",
+      "thumbnail": "https://simsim-pigeon-recon.vercel.app/thumbnail.jpg",
+      "playUrl": "https://simsim-pigeon-recon.vercel.app/",
+      "repo": "https://github.com/simsim-arcade/pigeon-recon",
+      "controls": "바닥 누르기 → 모이 뿌리기 · 비둘기 누르기 → 잡아서 얼굴 확인 · 소리지르기 버튼(스페이스바) → 쫓아내기",
+      "short": true,
+      "zero": false,
+      "addedAt": "2026-12-07",
+      "i18n": {
+        "en": {
+          "title": "Pigeon Recon",
+          "description": "Scatter seeds to summon a flock, grab pigeons one by one, look them in the face and find the one holding the wanted item. Too crowded? Scream \"AAAH!\" to clear t",
+          "controls": "Tap ground → scatter seeds · Tap a pigeon → grab and inspect · Scream button (Space) → scare them off"
+        }
+      }
+    },
+    {
       "id": "simsim-arcade-dog-brush",
       "title": "보송보송 빗질",
       "description": "보리(골든 리트리버)·장군(셰퍼드)·누룽지(황구) 중 하나를 골라 엉킨 털을 결 따라 빗어 주는 1인칭 힐링 게임. 빗에 엉긴 털은 손으로 쭉 당겨 떼어 내요.",
