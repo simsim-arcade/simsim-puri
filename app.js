@@ -112,7 +112,8 @@ function playGame(game, { updateHash = true } = {}) {
   document.body.classList.add("playing");
   frame.focus();
   countPlay(game);
-  if (updateHash) history.pushState(null, "", `#play/${encodeURIComponent(game.id)}`);
+  // 주소창도 공유용 주소(/play/게임id)로 — 이 주소를 그대로 붙여 넣으면 카톡·X에 게임 썸네일이 떠요
+  if (updateHash) history.pushState(null, "", `/play/${encodeURIComponent(game.id)}${location.search}`);
 }
 function closePlayer({ updateHash = true } = {}) {
   if (player.hidden) return;
@@ -120,13 +121,19 @@ function closePlayer({ updateHash = true } = {}) {
   frame.src = "about:blank";
   document.body.classList.remove("playing");
   if (document.fullscreenElement) document.exitFullscreen?.();
-  if (updateHash) history.pushState(null, "", location.pathname + location.search);
+  if (updateHash) history.pushState(null, "", `/${location.search}`);
 }
 function syncFromHash() {
-  const match = location.hash.match(/^#play\/(.+)$/);
+  // 예전 주소(#play/게임id)로 들어오면 새 주소(/play/게임id)로 바꿔 줌
+  const legacy = location.hash.match(/^#play\/(.+)$/);
+  if (legacy) history.replaceState(null, "", `/play/${legacy[1]}${location.search}`);
+  const match = location.pathname.match(/^\/play\/([^/]+)\/?$/);
   const game = match && games.find(item => item.id === decodeURIComponent(match[1]));
   if (game) playGame(game, { updateHash: false });
-  else closePlayer({ updateHash: false });
+  else {
+    if (match && gamesLoaded) history.replaceState(null, "", `/${location.search}`); // 없는 게임 주소
+    closePlayer({ updateHash: false });
+  }
 }
 document.querySelector("#playerClose").addEventListener("click", () => closePlayer());
 document.querySelector("#playerFullscreen").addEventListener("click", () => player.requestFullscreen?.());
@@ -223,7 +230,7 @@ function countPlay(game) {
 
 async function loadGames() {
   try {
-    const response = await fetch("./games.json", { cache: "no-cache" });
+    const response = await fetch("/games.json", { cache: "no-cache" });
     const data = await response.json();
     // 실제로 플레이 가능한 게임을 먼저, 그 안에서는 최근 등록 순
     games = data.games.slice().sort((a, b) => Number(isPlayable(b)) - Number(isPlayable(a)) || String(b.addedAt || "").localeCompare(String(a.addedAt || "")));

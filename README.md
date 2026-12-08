@@ -92,6 +92,8 @@ npx vercel deploy --prod
 | `i18n.js` | 사이트 문구 번역 |
 | `games.json` | 게임 목록. `playUrl`이 있으면 플레이 가능, 없으면 COMING SOON |
 | `api/plays.js` | 게임별 플레이 수 (Vercel 함수 + Neon) |
+| `api/play.js` · `vercel.json` | 게임별 공유 주소 `/play/게임id` — 링크 미리보기에 그 게임 썸네일·소개가 떠요 |
+| `og.png` | 첫 화면 링크 미리보기 이미지 (1200×630) |
 | `scripts/register-game.mjs` | 등록 요청 → `games.json` 반영 |
 | `.github/ISSUE_TEMPLATE/register-game.yml` | 등록 요청 양식 |
 | `.github/workflows/register-game.yml` | `승인` 라벨 → 자동 등록 |
