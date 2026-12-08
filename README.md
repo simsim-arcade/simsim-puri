@@ -9,13 +9,15 @@
 
 ## 지금 있는 게임
 
+<!-- games:start -->
 | | 게임 | |
 |---|---|---|
-| <img src="https://simsim-pigeon-recon.vercel.app/thumbnail.jpg" width="180"> | **[비둘기 수색대](https://simsim-pigeon-recon.vercel.app)** | 광장에 모이를 뿌려 비둘기 떼를 부르고, 한 마리씩 잡아 얼굴을 마주 보며 수배 물건을 문 범인 비둘기를 찾아요. 너무 몰리면 "아악!" 소리질러 정리. |
-| <img src="https://simsim-dog-brush.vercel.app/thumbnail.jpg" width="180"> | **[보송보송 빗질](https://simsim-dog-brush.vercel.app)** | 보리·장군·누룽지 중 한 마리를 골라 엉킨 털을 결 따라 빗어 주는 1인칭 힐링 게임. 빗에 엉긴 털은 손으로 쭉 당겨 떼어 내요. |
-| <img src="https://simsim-bird-feeder.vercel.app/thumbnail.jpg" width="180"> | **[모이 한 줌](https://simsim-bird-feeder.vercel.app)** | 숲이 보이는 베란다 난간에 그릇을 놓고 모이랑 물을 담아 두면, 새가 와서 콕콕 쪼아 먹고 가요. 이어폰 끼고 하면 더 좋아요. |
-| <img src="https://simsim-leaf-walk.vercel.app/thumbnail.jpg" width="180"> | **[바스락](https://simsim-leaf-walk.vercel.app)** | 가을 길을 걸으면서 바삭해 보이는 낙엽만 골라 밟는 산책 게임. 점수도 끝도 없어요. |
-| <img src="https://slam-signal-festival.vercel.app/thumbnail.jpg" width="180"> | **[SLAM SIGNAL](https://slam-signal-festival.vercel.app)** | 록 페스티벌 깃발러가 돼서 박자에 맞춰 깃발을 들고 관객 슬램을 지휘하는 리듬 게임. |
+| <img src="https://simsim-pigeon-recon.vercel.app/thumbnail.jpg" width="180"> | **[비둘기 수색대](https://simsim-pigeon-recon.vercel.app/)** | 광장에 모이를 뿌려 비둘기 떼를 부르고, 한 마리씩 잡아 얼굴을 마주 보며 수배 물건을 문 범인 비둘기를 찾아요. 너무 몰리면 "아악!" 소리질러 정리. |
+| <img src="https://simsim-dog-brush.vercel.app/thumbnail.jpg" width="180"> | **[보송보송 빗질](https://simsim-dog-brush.vercel.app/)** | 보리(골든 리트리버)·장군(셰퍼드)·누룽지(황구) 중 하나를 골라 엉킨 털을 결 따라 빗어 주는 1인칭 힐링 게임. 빗에 엉긴 털은 손으로 쭉 당겨 떼어 내요. |
+| <img src="https://simsim-bird-feeder.vercel.app/thumbnail.jpg" width="180"> | **[모이 한 줌](https://simsim-bird-feeder.vercel.app/)** | 숲이 보이는 베란다 난간에 그릇을 놓고 모이와 물을 담아 두면, 새가 날아와 콕콕 쪼아 먹고 가요. 사각사각 ASMR 힐링. |
+| <img src="https://simsim-leaf-walk.vercel.app/thumbnail.jpg" width="180"> | **[바스락](https://simsim-leaf-walk.vercel.app/)** | 가을 길을 걸으며 바삭한 낙엽을 찾아 밟는 1인칭 산책 게임. 점수도 끝도 없어요. |
+| <img src="https://slam-signal-festival.vercel.app/thumbnail.jpg" width="180"> | **[SLAM SIGNAL](https://slam-signal-festival.vercel.app/)** | 록 페스티벌의 깃발러가 되어 박자에 맞춰 깃발을 들고 관객 슬램을 지휘하는 리듬 게임. |
+<!-- games:end -->
 
 ## 내 게임도 올리고 싶다면
 
@@ -78,7 +80,8 @@ npx vercel deploy --prod
 
 1. GitHub Actions가 게임 주소의 `simsim.json`을 읽어서 `games.json`에 넣고
 2. 사이트가 다시 배포되고 (1~2분)
-3. 이슈에 결과 댓글이 달리고 닫혀요.
+3. README의 "지금 있는 게임" 표도 같이 바뀌고
+4. 이슈에 결과 댓글이 달리고 닫혀요.
 
 게임 정보를 바꾸고 싶으면 `simsim.json`을 고쳐서 다시 배포하고, 같은 방법으로 한 번 더 요청하면 돼요.
 
@@ -93,6 +96,7 @@ npx vercel deploy --prod
 | `games.json` | 게임 목록. `playUrl`이 있으면 플레이 가능, 없으면 COMING SOON |
 | `api/plays.js` | 게임별 플레이 수 (Vercel 함수 + Neon) |
 | `scripts/register-game.mjs` | 등록 요청 → `games.json` 반영 |
+| `scripts/update-readme.mjs` | `games.json` → README "지금 있는 게임" 표 (최신순, 등록할 때 자동) |
 | `.github/ISSUE_TEMPLATE/register-game.yml` | 등록 요청 양식 |
 | `.github/workflows/register-game.yml` | `승인` 라벨 → 자동 등록 |
 
