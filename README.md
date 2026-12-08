@@ -11,11 +11,11 @@
 
 | | 게임 | |
 |---|---|---|
+| <img src="https://simsim-pigeon-recon.vercel.app/thumbnail.jpg" width="180"> | **[비둘기 수색대](https://simsim-pigeon-recon.vercel.app)** | 광장에 모이를 뿌려 비둘기 떼를 부르고, 한 마리씩 잡아 얼굴을 마주 보며 수배 물건을 문 범인 비둘기를 찾아요. 너무 몰리면 "아악!" 소리질러 정리. |
+| <img src="https://simsim-dog-brush.vercel.app/thumbnail.jpg" width="180"> | **[보송보송 빗질](https://simsim-dog-brush.vercel.app)** | 보리·장군·누룽지 중 한 마리를 골라 엉킨 털을 결 따라 빗어 주는 1인칭 힐링 게임. 빗에 엉긴 털은 손으로 쭉 당겨 떼어 내요. |
 | <img src="https://simsim-bird-feeder.vercel.app/thumbnail.jpg" width="180"> | **[모이 한 줌](https://simsim-bird-feeder.vercel.app)** | 숲이 보이는 베란다 난간에 그릇을 놓고 모이랑 물을 담아 두면, 새가 와서 콕콕 쪼아 먹고 가요. 이어폰 끼고 하면 더 좋아요. |
 | <img src="https://simsim-leaf-walk.vercel.app/thumbnail.jpg" width="180"> | **[바스락](https://simsim-leaf-walk.vercel.app)** | 가을 길을 걸으면서 바삭해 보이는 낙엽만 골라 밟는 산책 게임. 점수도 끝도 없어요. |
 | <img src="https://slam-signal-festival.vercel.app/thumbnail.jpg" width="180"> | **[SLAM SIGNAL](https://slam-signal-festival.vercel.app)** | 록 페스티벌 깃발러가 돼서 박자에 맞춰 깃발을 들고 관객 슬램을 지휘하는 리듬 게임. |
-| <img src="https://simsim-dog-brush.vercel.app/thumbnail.jpg" width="180"> | **[보송보송 빗질](https://simsim-dog-brush.vercel.app)** | 보리·장군·누룽지 중 한 마리를 골라 엉킨 털을 결 따라 빗어 주는 1인칭 힐링 게임. 빗에 엉긴 털은 손으로 쭉 당겨 떼어 내요. |
-| <img src="https://simsim-pigeon-recon.vercel.app/thumbnail.jpg" width="180"> | **[비둘기 수색대](https://simsim-pigeon-recon.vercel.app)** | 광장에 모이를 뿌려 비둘기 떼를 부르고, 한 마리씩 잡아 얼굴을 마주 보며 수배 물건을 문 범인 비둘기를 찾아요. 너무 몰리면 "아악!" 소리질러 정리. |
 
 ## 내 게임도 올리고 싶다면
 
